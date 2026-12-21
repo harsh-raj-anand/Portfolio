@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Harsh Raj Anand">
+  <rect width="64" height="64" rx="16" fill="#176B52" />
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#50C997" stroke-opacity="0.28" stroke-width="1.5" />
+  <path d="M18 18h7.5v11.2h13V18H46v28h-7.5V35h-13v11H18V18z" fill="#F8F7F2" />
+  <circle cx="49" cy="49" r="4" fill="#D4B478" />
+</svg>

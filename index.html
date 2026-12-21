@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh Raj Anand — AI &amp; ML Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Harsh Raj Anand, B.Tech Computer Science and Engineering (AI &amp; ML) student at B. P. Mandal College of Engineering, Madhepura. Exploring computer vision, object detection, and Python engineering."
+    />
+    <meta name="author" content="Harsh Raj Anand" />
+    <meta name="theme-color" content="#F8F7F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://harsh-raj-anand.github.io/Portfolio/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Harsh Raj Anand — AI &amp; ML Portfolio" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE (AI &amp; ML) student building computer vision and machine learning projects. Explore my work, skills, internships, and certifications."
+    />
+    <meta property="og:url" content="https://harsh-raj-anand.github.io/Portfolio/" />
+    <meta
+      property="og:image"
+      content="https://harsh-raj-anand.github.io/Portfolio/images/social/og-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portrait and overview card for Harsh Raj Anand, B.Tech CSE (AI &amp; ML) Student"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Harsh Raj Anand — AI &amp; ML Portfolio" />
+    <meta
+      name="twitter:description"
+      content="B.Tech CSE (AI &amp; ML) student exploring computer vision, object detection, and Python engineering."
+    />
+    <meta
+      name="twitter:image"
+      content="https://harsh-raj-anand.github.io/Portfolio/images/social/og-preview.png"
+    />
+
+    <!-- Zero-flash theme bootstrap -->
+    <script>
+      (function () {
+        try {
+          var key = 'hra-portfolio-theme';
+          var stored = localStorage.getItem(key);
+          var pref =
+            stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var resolved =
+            pref === 'system'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : pref;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.setAttribute('data-theme-mode', pref);
+          root.classList.toggle('dark', resolved === 'dark');
+          root.style.colorScheme = resolved;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Harsh Raj Anand",
+        "jobTitle": "B.Tech CSE (AI & ML) Student",
+        "description": "Computer Science and Engineering (AI & ML) undergraduate focused on computer vision, object detection, dataset preparation, and Python.",
+        "url": "https://harsh-raj-anand.github.io/Portfolio/",
+        "email": "mailto:Harshraj3134@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Bihar",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "B. P. Mandal College of Engineering, Madhepura"
+        },
+        "sameAs": [
+          "https://github.com/harsh-raj-anand",
+          "https://linkedin.com/in/harsh-raj-anand-975125215"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
