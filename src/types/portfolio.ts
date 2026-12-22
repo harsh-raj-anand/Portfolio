@@ -55,7 +55,7 @@ export interface ProfileData {
 }
 
 export type SkillCategoryId =
-  'programming' | 'ai-cv' | 'libraries' | 'tools' | 'data' | 'cs-security' | 'professional';
+  'programming' | 'ai-cv' | 'libraries' | 'tools' | 'data' | 'professional';
 
 export interface SkillItem {
   name: string;
@@ -128,7 +128,7 @@ export interface EducationItem {
 }
 
 export type CertificateCategory =
-  'All' | 'Internship & Training' | 'Programming' | 'Cybersecurity' | 'Core CS & Soft Skills';
+  'All' | 'Internship & Training' | 'Programming' | 'Soft Skills';
 
 export interface CertificateItem {
   id: string;

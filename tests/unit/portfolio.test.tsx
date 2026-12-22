@@ -14,13 +14,13 @@ describe('Portfolio core data and utility checks', () => {
     expect(assetUrl('images/profile/harsh-raj-anand-800.webp')).not.toContain('//images');
   });
 
-  it('contains 13 unique certificates with no duplicate IDs or fabricated URLs', () => {
-    expect(certificationsData).toHaveLength(13);
+  it('contains 6 unique certificates with no duplicate IDs or fabricated URLs', () => {
+    expect(certificationsData).toHaveLength(6);
     const ids = new Set(certificationsData.map((c) => c.id));
-    expect(ids.size).toBe(13);
+    expect(ids.size).toBe(6);
 
     const verifiedUrls = certificationsData.filter((c) => Boolean(c.verificationUrl));
-    expect(verifiedUrls).toHaveLength(5);
+    expect(verifiedUrls).toHaveLength(4);
     for (const cert of verifiedUrls) {
       expect(cert.verificationUrl).toMatch(/^https:\/\//);
     }
@@ -42,7 +42,7 @@ describe('Portfolio UI interactions', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeInTheDocument();
     expect(screen.getByText(/Free Fire In-Game Object Detection/i)).toBeInTheDocument();
-    expect(screen.getByText(/Showing 13 of 13/i)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 6 of 6/i)).toBeInTheDocument();
   });
 
   it('filters projects by category', async () => {
@@ -65,13 +65,13 @@ describe('Portfolio UI interactions', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Cybersecurity\s*2/i }));
-    expect(screen.getByText(/Showing 2 of 13/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Internship & Training\s*2/i }));
+    expect(screen.getByText(/Showing 2 of 6/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /All\s*13/i }));
+    await user.click(screen.getByRole('button', { name: /All\s*6/i }));
     const searchInput = screen.getByRole('searchbox', { name: /Search certificates/i });
     await user.type(searchInput, 'EzyIntern');
-    expect(screen.getByText(/Showing 1 of 13/i)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 1 of 6/i)).toBeInTheDocument();
   });
 
   it('cycles theme modes and persists preference in localStorage', async () => {

@@ -12,7 +12,7 @@ export const educationData: EducationItem[] = [
     status: 'Current',
     grade: 'CGPA: 7.57 / 10 (up to 6th semester)',
     notes:
-      'Active participant in college-organized Spoken Tutorial (IIT Bombay) exams and Cisco Networking Academy coursework.',
+      'Active participant in college-organized Spoken Tutorial (IIT Bombay) exams and NPTEL coursework.',
   },
   {
     id: 'class-12-tnb',

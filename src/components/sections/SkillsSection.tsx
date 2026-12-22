@@ -1,13 +1,5 @@
 import { motion } from 'motion/react';
-import {
-  BrainCircuit,
-  Code2,
-  Database,
-  Layers,
-  ShieldCheck,
-  Users,
-  Wrench,
-} from 'lucide-react';
+import { BrainCircuit, Code2, Database, Layers, Users, Wrench } from 'lucide-react';
 import { fadeUpVariants, REVEAL_VIEWPORT, staggerContainer } from '../../animations/variants';
 import { skillCategories } from '../../data/skills';
 import type { SkillCategoryId } from '../../types/portfolio';
@@ -20,7 +12,6 @@ const CATEGORY_ICONS: Record<SkillCategoryId, typeof Code2> = {
   libraries: Layers,
   tools: Wrench,
   data: Database,
-  'cs-security': ShieldCheck,
   professional: Users,
 };
 

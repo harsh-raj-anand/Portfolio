@@ -48,7 +48,7 @@ export function CertificationsSection({ onSelectCertificate }: CertificationsSec
           id="certifications-heading"
           eyebrow="Certifications"
           title="Certifications &amp; coursework"
-          description={`Proctored exams, internship programs, and technical courses across programming, ML, and cybersecurity (${certificationsData.length} total).`}
+          description={`Proctored exams, internship programs, and technical courses across programming, machine learning, and soft skills (${certificationsData.length} total).`}
         />
 
         {/* Controls */}

@@ -2,6 +2,13 @@
 
 All notable changes to this portfolio website are documented here.
 
+## [1.3.0] — 2026-12-22
+
+### Changed
+- Trimmed the portfolio Certifications section and `public/certificates/` assets to match the exact 6 certificates listed on the current resume (`NPTEL C`, `NPTEL Soft Skill Development`, `Edulogy`, `EzyIntern`, `Spoken Tutorial C++`, `Spoken Tutorial Python`).
+- Removed empty `Cybersecurity` category and corresponding Cisco/Sololearn/Spoken Tutorial Intro references from Skills and Education notes.
+- Updated `Credentials` highlight to `6 Completed` and category label to `Soft Skills`.
+
 ## [1.2.4] — 2026-12-21
 
 ### Fixed

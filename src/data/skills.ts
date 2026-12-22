@@ -8,7 +8,7 @@ export const skillCategories: SkillCategory[] = [
       'Languages I use for coursework, problem-solving, and machine learning projects.',
     items: [
       { name: 'Python', context: 'ML pipelines, scripting & Spoken Tutorial (80%)' },
-      { name: 'C', context: 'NPTEL Elite (60%), Spoken Tutorial (80%) & Sololearn' },
+      { name: 'C', context: 'NPTEL Elite (60%) & Edulogy (Grade A++)' },
       { name: 'C++', context: 'Spoken Tutorial Advanced Cpp (70%)' },
     ],
   },
@@ -57,16 +57,6 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { name: 'Data Preprocessing', context: 'Cleaning, formatting & structuring inputs' },
       { name: 'Dataset Preparation', context: 'Visual dataset organization & annotation' },
-    ],
-  },
-  {
-    id: 'cs-security',
-    title: 'CS & Cybersecurity Basics',
-    description:
-      'Core computing and security fundamentals built through Cisco and IIT Bombay coursework.',
-    items: [
-      { name: 'Cybersecurity Basics', context: 'Cisco Networking Academy (2 courses)' },
-      { name: 'Computer Fundamentals', context: 'Spoken Tutorial assessment (100%)' },
     ],
   },
   {

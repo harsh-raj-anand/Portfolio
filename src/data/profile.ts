@@ -62,7 +62,7 @@ export const profileData: ProfileData = {
     },
     {
       label: 'Credentials',
-      value: '13 Completed',
+      value: '6 Completed',
       detail: 'Courses, training & exams',
     },
     {
