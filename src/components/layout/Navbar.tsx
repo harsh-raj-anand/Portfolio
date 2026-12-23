@@ -6,6 +6,7 @@ import { profileData } from '../../data/profile';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { MOTION_EASE, SPRING_NAV } from '../../animations/variants';
 import { assetUrl, cn } from '../../utils/assetUrl';
+import { GlassToggle } from './GlassToggle';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
@@ -105,6 +106,7 @@ export function Navbar() {
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle variant="compact" />
+          <GlassToggle variant="compact" />
           <a
             href={assetUrl(profileData.resume.filePath)}
             download={profileData.resume.downloadFilename}
@@ -204,8 +206,9 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="mt-4 space-y-3 border-t border-line pt-4">
+              <div className="mt-4 space-y-2.5 border-t border-line pt-4">
                 <ThemeToggle variant="segmented" />
+                <GlassToggle variant="row" />
                 <a
                   href={assetUrl(profileData.resume.filePath)}
                   download={profileData.resume.downloadFilename}

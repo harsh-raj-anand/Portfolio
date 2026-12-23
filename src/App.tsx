@@ -13,12 +13,14 @@ import { SkillsSection } from './components/sections/SkillsSection';
 import { TrainingSection } from './components/sections/TrainingSection';
 import { ThemeProvider } from './context/ThemeContext';
 import { certificationsData } from './data/certifications';
+import { useTileSpotlight } from './hooks/useTileSpotlight';
 import type { CertificateItem, ProjectItem } from './types/portfolio';
 
 const ProjectDetailModal = lazy(() => import('./components/ui/ProjectDetailModal'));
 const CertificateModal = lazy(() => import('./components/ui/CertificateModal'));
 
 export default function App() {
+  useTileSpotlight();
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [hasLoadedProjectModal, setHasLoadedProjectModal] = useState(false);
   const [activeCertState, setActiveCertState] = useState<{

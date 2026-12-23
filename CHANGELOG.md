@@ -2,6 +2,17 @@
 
 All notable changes to this portfolio website are documented here.
 
+## [1.5.0] — 2026-12-23
+
+### Added
+- Simplified theme mode to a clean 2-state **Light ↔ Dark** toggle (desktop icon & mobile segmented control) with zero-flash persistence.
+- Added an iOS-inspired **Liquid Glass** ON/OFF toggle right beside the theme button with calm natural-lighting botanical/twilight backdrops, frosted translucent cards/navbar/footer/modals, and nested specular inner highlights.
+- Added smooth damped 3D tilt across all tiles (desktop & mobile) and a natural `100px` real-time Liquid Glass reflection glow on desktop hover only (skipped on touch devices to avoid scroll jitter).
+- Added a responsive **Send a message** Contact Us form with validation, pre-filled `mailto:` launch, and 1-click Copy Message fallback.
+
+### Fixed
+- Kept `SectionHeader` headings immediately readable (`opacity: 1`) during scroll reveals.
+
 ## [1.4.0] — 2026-12-23
 
 ### Updated

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, Check, Copy, Download, Eye, Mail, MapPin } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Download, Eye, Mail, MapPin, Send } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
 import { fadeUpVariants, REVEAL_VIEWPORT } from '../../animations/variants';
 import { profileData } from '../../data/profile';
 import { socialLinks } from '../../data/socials';
@@ -18,6 +18,13 @@ const CONTACT_CUBE_SLOTS: GeometrySlot[] = [
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [copiedMsg, setCopiedMsg] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -26,6 +33,61 @@ export function ContactSection() {
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const buildMessageText = () => {
+    return [
+      `Name: ${name.trim()}`,
+      `Email: ${senderEmail.trim()}`,
+      subject.trim() ? `Subject: ${subject.trim()}` : null,
+      '',
+      message.trim(),
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setNotice('');
+
+    if (!name.trim() || !senderEmail.trim() || !message.trim()) {
+      setError('Please enter your name, email address, and message.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setError('');
+    const mailSubject = subject.trim() || `Portfolio inquiry from ${name.trim()}`;
+    const mailBody = buildMessageText();
+    const mailtoUrl = `mailto:${profileData.email}?subject=${encodeURIComponent(
+      mailSubject,
+    )}&body=${encodeURIComponent(mailBody)}`;
+
+    window.location.href = mailtoUrl;
+    setNotice(
+      'Your email app is opening with your message pre-filled. Hit Send there to deliver it.',
+    );
+  };
+
+  const handleCopyMessage = async () => {
+    if (!name.trim() || !senderEmail.trim() || !message.trim()) {
+      setError('Please fill in your name, email, and message before copying.');
+      return;
+    }
+    setError('');
+    try {
+      await navigator.clipboard.writeText(buildMessageText());
+      setCopiedMsg(true);
+      setNotice('Message copied! You can paste it into any email app.');
+      window.setTimeout(() => setCopiedMsg(false), 2200);
+    } catch {
+      setError('Could not copy automatically. Please select and copy your message.');
     }
   };
 
@@ -45,7 +107,7 @@ export function ContactSection() {
           id="contact-heading"
           eyebrow="Contact"
           title="Let&rsquo;s connect about internships &amp; collaborations"
-          description="Open to AI/ML Engineer internships, project collaborations, and technical conversations. Reach out anytime by email or LinkedIn."
+          description="Open to AI/ML Engineer internships, project collaborations, and technical conversations. Reach out anytime by email, LinkedIn, or the message box below."
         />
 
         <motion.div
@@ -191,6 +253,142 @@ export function ContactSection() {
               </span>
             </div>
           </div>
+        </motion.div>
+
+        {/* Contact Us message form */}
+        <motion.div
+          variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={REVEAL_VIEWPORT}
+          className="card-surface mt-5 w-full min-w-0 rounded-2xl p-5 sm:p-8"
+        >
+          <div className="mb-6 max-w-2xl">
+            <h3 className="font-display text-xl font-bold text-text-primary sm:text-2xl">
+              Send a message
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+              Write your message below—submitting opens your email client pre-filled with your
+              details, or you can copy the formatted text in one click.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label
+                  htmlFor="contact-name"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-text-secondary"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter your name"
+                  className="h-11 w-full rounded-xl border border-line bg-bg-primary px-3.5 text-sm text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none"
+                />
+              </div>
+
+              <div className="min-w-0">
+                <label
+                  htmlFor="contact-email"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-text-secondary"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={senderEmail}
+                  onChange={(e) => setSenderEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="h-11 w-full rounded-xl border border-line bg-bg-primary px-3.5 text-sm text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <label
+                htmlFor="contact-subject"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-text-secondary"
+              >
+                Subject <span className="font-normal normal-case">(optional)</span>
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                placeholder="Internship opportunity, collaboration, or question"
+                className="h-11 w-full rounded-xl border border-line bg-bg-primary px-3.5 text-sm text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div className="min-w-0">
+              <label
+                htmlFor="contact-message"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-text-secondary"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell me a little about the role, project, or question…"
+                className="w-full rounded-xl border border-line bg-bg-primary px-3.5 py-3 text-sm leading-relaxed text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            {error && (
+              <p role="alert" className="text-sm font-medium text-bronze-text">
+                {error}
+              </p>
+            )}
+
+            {notice && (
+              <p role="status" aria-live="polite" className="text-sm font-medium text-accent">
+                {notice}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-on transition-colors hover:bg-accent-hover"
+              >
+                <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Send via Email App</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyMessage}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-bg-primary px-4 text-sm font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent"
+              >
+                {copiedMsg ? (
+                  <>
+                    <Check className="h-4 w-4 text-accent" aria-hidden="true" />
+                    <span>Message Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Copy Message</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
         </motion.div>
       </div>
     </section>

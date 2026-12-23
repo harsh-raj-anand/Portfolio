@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { fadeUpVariants, REVEAL_VIEWPORT } from '../../animations/variants';
+import { MOTION_DURATION, MOTION_EASE, REVEAL_VIEWPORT } from '../../animations/variants';
 import { cn } from '../../utils/assetUrl';
 
 interface SectionHeaderProps {
@@ -21,9 +21,9 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <motion.div
-      variants={fadeUpVariants}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 1, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
       viewport={REVEAL_VIEWPORT}
       className={cn(
         'mb-10 sm:mb-12',

@@ -9,13 +9,17 @@ import {
 } from 'react';
 import type { ResolvedTheme, ThemeMode } from '../types/portfolio';
 
-const STORAGE_KEY = 'hra-portfolio-theme';
+const THEME_STORAGE_KEY = 'hra-portfolio-theme';
+const GLASS_STORAGE_KEY = 'hra-portfolio-glass';
 
 interface ThemeContextValue {
   mode: ThemeMode;
   resolvedTheme: ResolvedTheme;
+  glassEnabled: boolean;
   setMode: (mode: ThemeMode) => void;
-  cycleMode: () => void;
+  toggleTheme: () => void;
+  setGlassEnabled: (enabled: boolean) => void;
+  toggleGlass: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -28,60 +32,79 @@ function getSystemTheme(): ResolvedTheme {
 }
 
 function readStoredMode(): ThemeMode {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === 'light' || raw === 'dark' || raw === 'system') {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw === 'light' || raw === 'dark') {
       return raw;
     }
   } catch {
     // Ignore storage access errors in restricted browser contexts.
   }
-  return 'system';
+  return getSystemTheme();
 }
 
-function applyThemeToDocument(mode: ThemeMode, resolved: ResolvedTheme): void {
+function readStoredGlass(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(GLASS_STORAGE_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+function applyThemeToDocument(mode: ThemeMode, glassEnabled: boolean): void {
   const root = document.documentElement;
-  root.setAttribute('data-theme', resolved);
+  root.setAttribute('data-theme', mode);
   root.setAttribute('data-theme-mode', mode);
-  root.classList.toggle('dark', resolved === 'dark');
-  root.style.colorScheme = resolved;
+  root.setAttribute('data-glass', glassEnabled ? 'on' : 'off');
+  root.classList.toggle('dark', mode === 'dark');
+  root.style.colorScheme = mode;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>(() => readStoredMode());
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme());
-
-  const resolvedTheme: ResolvedTheme = mode === 'system' ? systemTheme : mode;
+  const [glassEnabled, setGlassState] = useState<boolean>(() => readStoredGlass());
 
   useEffect(() => {
-    applyThemeToDocument(mode, resolvedTheme);
-  }, [mode, resolvedTheme]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setSystemTheme(event.matches ? 'dark' : 'light');
-    };
-    mq.addEventListener('change', handleChange);
-    return () => mq.removeEventListener('change', handleChange);
-  }, []);
+    applyThemeToDocument(mode, glassEnabled);
+  }, [mode, glassEnabled]);
 
   const setMode = useCallback((nextMode: ThemeMode) => {
     setModeState(nextMode);
     try {
-      window.localStorage.setItem(STORAGE_KEY, nextMode);
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
     } catch {
       // Ignore storage access errors.
     }
   }, []);
 
-  const cycleMode = useCallback(() => {
+  const toggleTheme = useCallback(() => {
     setModeState((prev) => {
-      const next: ThemeMode = prev === 'light' ? 'dark' : prev === 'dark' ? 'system' : 'light';
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
       try {
-        window.localStorage.setItem(STORAGE_KEY, next);
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage access errors.
+      }
+      return next;
+    });
+  }, []);
+
+  const setGlassEnabled = useCallback((enabled: boolean) => {
+    setGlassState(enabled);
+    try {
+      window.localStorage.setItem(GLASS_STORAGE_KEY, enabled ? 'on' : 'off');
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, []);
+
+  const toggleGlass = useCallback(() => {
+    setGlassState((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(GLASS_STORAGE_KEY, next ? 'on' : 'off');
       } catch {
         // Ignore storage access errors.
       }
@@ -90,8 +113,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ mode, resolvedTheme, setMode, cycleMode }),
-    [mode, resolvedTheme, setMode, cycleMode],
+    () => ({
+      mode,
+      resolvedTheme: mode,
+      glassEnabled,
+      setMode,
+      toggleTheme,
+      setGlassEnabled,
+      toggleGlass,
+    }),
+    [mode, glassEnabled, setMode, toggleTheme, setGlassEnabled, toggleGlass],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -18,7 +18,7 @@ export const SPRING_NAV = {
 
 export const REVEAL_VIEWPORT = {
   once: true,
-  amount: 'some' as const,
+  amount: 0,
 };
 
 export const fadeUpTransition: Transition = {

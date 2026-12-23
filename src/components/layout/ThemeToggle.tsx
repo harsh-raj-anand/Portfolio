@@ -1,23 +1,16 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTheme } from '../../context/ThemeContext';
 import type { ThemeMode } from '../../types/portfolio';
 import { cn } from '../../utils/assetUrl';
 
-const MODE_META: Record<ThemeMode, { label: string; nextLabel: string }> = {
-  light: { label: 'Light', nextLabel: 'Switch to dark theme' },
-  dark: { label: 'Dark', nextLabel: 'Switch to system theme' },
-  system: { label: 'System', nextLabel: 'Switch to light theme' },
-};
-
 export function ThemeToggle({ variant = 'compact' }: { variant?: 'compact' | 'segmented' }) {
-  const { mode, cycleMode, setMode } = useTheme();
+  const { mode, toggleTheme, setMode } = useTheme();
 
   if (variant === 'segmented') {
     const options: Array<{ value: ThemeMode; label: string; Icon: typeof Sun }> = [
       { value: 'light', label: 'Light', Icon: Sun },
       { value: 'dark', label: 'Dark', Icon: Moon },
-      { value: 'system', label: 'System', Icon: Monitor },
     ];
 
     return (
@@ -55,29 +48,31 @@ export function ThemeToggle({ variant = 'compact' }: { variant?: 'compact' | 'se
     );
   }
 
-  const meta = MODE_META[mode];
+  const nextLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <button
       type="button"
-      onClick={cycleMode}
-      aria-label={`Theme: ${meta.label}. ${meta.nextLabel}`}
-      title={`Theme: ${meta.label} (${meta.nextLabel})`}
+      onClick={toggleTheme}
+      aria-label={`Theme: ${mode === 'dark' ? 'Dark' : 'Light'}. ${nextLabel}`}
+      title={nextLabel}
       data-testid="theme-toggle"
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-bg-secondary text-text-primary transition-colors hover:border-line-strong hover:text-accent active:scale-95"
+      className="theme-btn inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-bg-secondary text-text-primary transition-all hover:border-line-strong hover:text-accent active:scale-95"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={mode}
-          initial={{ opacity: 0, rotate: -20, scale: 0.8 }}
+          initial={{ opacity: 0, rotate: -24, scale: 0.8 }}
           animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 20, scale: 0.8 }}
+          exit={{ opacity: 0, rotate: 24, scale: 0.8 }}
           transition={{ duration: 0.16 }}
           className="inline-flex items-center justify-center"
         >
-          {mode === 'light' && <Sun className="h-[18px] w-[18px]" aria-hidden="true" />}
-          {mode === 'dark' && <Moon className="h-[18px] w-[18px]" aria-hidden="true" />}
-          {mode === 'system' && <Monitor className="h-[18px] w-[18px]" aria-hidden="true" />}
+          {mode === 'light' ? (
+            <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
+          ) : (
+            <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
+          )}
         </motion.span>
       </AnimatePresence>
     </button>

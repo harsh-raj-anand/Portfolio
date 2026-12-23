@@ -47,27 +47,27 @@
       content="https://harsh-raj-anand.github.io/Portfolio/images/social/og-preview.png"
     />
 
-    <!-- Zero-flash theme bootstrap -->
+    <!-- Zero-flash theme & liquid glass bootstrap -->
     <script>
       (function () {
         try {
-          var key = 'hra-portfolio-theme';
-          var stored = localStorage.getItem(key);
-          var pref =
-            stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var stored = localStorage.getItem('hra-portfolio-theme');
           var resolved =
-            pref === 'system'
-              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
                 ? 'dark'
-                : 'light'
-              : pref;
+                : 'light';
+          var glass = localStorage.getItem('hra-portfolio-glass') === 'on' ? 'on' : 'off';
           var root = document.documentElement;
           root.setAttribute('data-theme', resolved);
-          root.setAttribute('data-theme-mode', pref);
+          root.setAttribute('data-theme-mode', resolved);
+          root.setAttribute('data-glass', glass);
           root.classList.toggle('dark', resolved === 'dark');
           root.style.colorScheme = resolved;
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-glass', 'off');
         }
       })();
     </script>

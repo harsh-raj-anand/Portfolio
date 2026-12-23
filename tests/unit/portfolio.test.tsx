@@ -83,17 +83,30 @@ describe('Portfolio UI interactions', () => {
     expect(screen.getByText(/Showing 1 of 6/i)).toBeInTheDocument();
   });
 
-  it('cycles theme modes and persists preference in localStorage', async () => {
+  it('toggles light/dark theme modes and liquid glass preference in localStorage', async () => {
     const user = userEvent.setup();
     localStorage.clear();
     render(<App />);
 
     const toggle = screen.getByTestId('theme-toggle');
-    await user.click(toggle);
-    expect(localStorage.getItem('hra-portfolio-theme')).toBe('light');
-
+    // Starts in light (jsdom matchMedia returns false) -> dark -> light
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     await user.click(toggle);
     expect(localStorage.getItem('hra-portfolio-theme')).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+
+    await user.click(toggle);
+    expect(localStorage.getItem('hra-portfolio-theme')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+    const glassToggle = screen.getByTestId('glass-toggle');
+    expect(document.documentElement.getAttribute('data-glass')).toBe('off');
+    await user.click(glassToggle);
+    expect(localStorage.getItem('hra-portfolio-glass')).toBe('on');
+    expect(document.documentElement.getAttribute('data-glass')).toBe('on');
+
+    await user.click(glassToggle);
+    expect(localStorage.getItem('hra-portfolio-glass')).toBe('off');
+    expect(document.documentElement.getAttribute('data-glass')).toBe('off');
   });
 });

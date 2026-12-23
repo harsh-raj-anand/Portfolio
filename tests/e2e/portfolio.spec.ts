@@ -71,19 +71,27 @@ test.describe('Portfolio end-to-end verification', () => {
     expect(resumeResp.headers()['content-type']).toContain('application/pdf');
   });
 
-  test('supports theme switching and persistence across reload', async ({ page }) => {
+  test('supports light/dark theme and liquid glass toggles with persistence across reload', async ({
+    page,
+  }) => {
     await page.goto('/');
     const toggle = page.getByTestId('theme-toggle');
+    const glassToggle = page.getByTestId('glass-toggle');
 
-    // Default system -> light -> dark
+    // Starts light -> dark -> light
+    const initial = await page.locator('html').getAttribute('data-theme');
     await toggle.click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    const toggled = initial === 'dark' ? 'light' : 'dark';
+    await expect(page.locator('html')).toHaveAttribute('data-theme', toggled);
 
-    await toggle.click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    // Liquid glass off -> on
+    await expect(page.locator('html')).toHaveAttribute('data-glass', 'off');
+    await glassToggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-glass', 'on');
 
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', toggled);
+    await expect(page.locator('html')).toHaveAttribute('data-glass', 'on');
   });
 
   test('opens project detail and certificate preview modals with keyboard support', async ({
@@ -150,38 +158,50 @@ test.describe('Portfolio end-to-end verification', () => {
     }
   });
 
-  test('passes automated WCAG 2.2 AA accessibility audit in light and dark modes', async ({
-    page,
+  test('passes automated WCAG 2.2 AA accessibility audit in light, dark, and liquid glass modes', async ({
+    browser,
   }) => {
+    // Use reducedMotion so scroll-reveal elements settle instantly at opacity: 1
+    // before axe measures final color contrast ratios.
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
     await page.goto('/');
-    // Reveal all sections and wait for motion animations to finish settling
-    const totalHeight = await page.evaluate(() => document.body.scrollHeight);
-    for (let y = 0; y <= totalHeight; y += 550) {
-      await page.evaluate((pos) => window.scrollTo({ top: pos, behavior: 'instant' }), y);
-      await page.waitForTimeout(120);
+
+    // Trigger IntersectionObserver on every section before auditing contrast
+    const sections = page.locator('main section');
+    const count = await sections.count();
+    for (let i = 0; i < count; i++) {
+      await sections.nth(i).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(160);
     }
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(260);
 
-    await page.evaluate(() => {
-      document.documentElement.setAttribute('data-theme', 'light');
-      document.documentElement.classList.remove('dark');
-    });
-    await page.waitForTimeout(300);
-    const lightScan = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(lightScan.violations, JSON.stringify(lightScan.violations, null, 2)).toEqual([]);
-
-    await page.evaluate(() => {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.classList.add('dark');
-    });
-    await page.waitForTimeout(350);
-    const darkScan = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(darkScan.violations, JSON.stringify(darkScan.violations, null, 2)).toEqual([]);
+    for (const [theme, glass] of [
+      ['light', 'off'],
+      ['dark', 'off'],
+      ['light', 'on'],
+      ['dark', 'on'],
+    ] as const) {
+      await page.evaluate(
+        ([t, g]) => {
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.setAttribute('data-glass', g);
+          document.documentElement.classList.toggle('dark', t === 'dark');
+          document.documentElement.style.colorScheme = t;
+        },
+        [theme, glass],
+      );
+      await page.waitForTimeout(150);
+      const scan = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        scan.violations,
+        `WCAG violations in ${theme} / glass=${glass}:\n${JSON.stringify(scan.violations, null, 2)}`,
+      ).toEqual([]);
+    }
+    await context.close();
   });
 
   test('respects prefers-reduced-motion cleanly', async ({ browser }) => {
