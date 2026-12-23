@@ -55,7 +55,7 @@ export interface ProfileData {
 }
 
 export type SkillCategoryId =
-  'programming' | 'ai-cv' | 'libraries' | 'tools' | 'data' | 'professional';
+  'programming' | 'ml' | 'cv' | 'libraries' | 'deployment' | 'tools' | 'data' | 'professional';
 
 export interface SkillItem {
   name: string;

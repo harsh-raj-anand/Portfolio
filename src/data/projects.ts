@@ -4,9 +4,9 @@ export const projectCategories = ['All', 'Computer Vision', 'Machine Learning'] 
 
 export const projectsData: ProjectItem[] = [
   {
-    id: 'free-fire-object-detection',
-    title: 'Free Fire In-Game Object Detection',
-    subtitle: 'Computer Vision · Roboflow Universe',
+    id: 'real-time-object-detection',
+    title: 'Real-Time Object Detection System',
+    subtitle: 'Python · YOLO · Roboflow · OpenCV · ONNX · TensorRT',
     category: 'Computer Vision',
     featured: true,
     status: 'Published Dataset',
@@ -17,16 +17,18 @@ export const projectsData: ProjectItem[] = [
       alt: 'Free Fire gameplay frame overlaid with Roboflow object detection bounding boxes identifying the minimap, player, trees, distant enemy, and HP bar with confidence scores',
     },
     summary:
-      'Built an object detection model on Roboflow to identify in-game elements, complete with a public workspace on Roboflow Universe.',
+      'Built a real-time object detection system on a custom annotated dataset of ~700 images with GPU-accelerated inference via ONNX Runtime and TensorRT.',
     overview:
-      'This project applies core computer vision skills—dataset preparation, bounding-box image annotation, and object detection—to gameplay scenes from Free Fire using Roboflow. The project workspace is publicly accessible on Roboflow Universe.',
-    role: 'Solo project covering dataset organization, annotation workflow, and model setup on Roboflow.',
+      'An end-to-end computer vision system built using YOLO-based models and OpenCV on a custom dataset of approximately 700 annotated gameplay images. Includes dataset preprocessing, model training, performance evaluation, iterative dataset refinement, and GPU-accelerated inference using ONNX Runtime and TensorRT. The dataset workspace is publicly accessible on Roboflow Universe.',
+    role: 'Solo project covering dataset preparation (~700 images), annotation, model training, evaluation, and GPU-accelerated inference.',
     highlights: [
-      'Prepared and annotated gameplay imagery for multi-element detection.',
-      'Configured the object detection workflow on Roboflow using YOLO pipelines.',
-      'Published the workspace publicly on Roboflow Universe for exploration.',
+      'Developed a real-time object detection system using computer vision and YOLO-based models.',
+      'Prepared and annotated a custom dataset of approximately 700 images.',
+      'Performed dataset preprocessing, model training, and performance evaluation.',
+      'Implemented GPU-accelerated inference using ONNX Runtime and TensorRT.',
+      'Iteratively improved dataset quality and detection performance.',
     ],
-    technologies: ['Roboflow', 'Object Detection', 'Image Annotation', 'Computer Vision'],
+    technologies: ['Python', 'YOLOv8', 'Roboflow', 'OpenCV', 'ONNX Runtime', 'TensorRT'],
     links: [
       {
         label: 'View on Roboflow Universe',
@@ -37,21 +39,20 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'handwritten-digit-recognition',
-    title: 'Hand-Written Digit Recognition System',
-    subtitle: 'Team Project · EMNIST Classification',
+    title: 'Handwritten Digit Recognition System',
+    subtitle: 'Machine Learning · Python · EMNIST · Team Project',
     category: 'Machine Learning',
     featured: true,
     status: 'Team Project',
     visualType: 'emnist-classification',
     summary:
-      'Built a machine learning classification model trained on the EMNIST dataset to recognize handwritten digits as part of a team project.',
+      'Developed a classification model for handwritten digit recognition using the EMNIST dataset as part of a collaborative team project.',
     overview:
-      'A collaborative project focused on training a supervised classification pipeline on the EMNIST (Extended MNIST) dataset to classify handwritten digits, reinforcing data preprocessing, modeling, and team development practices.',
-    role: 'Team member contributing to the EMNIST classification modeling workflow.',
+      'A collaborative machine learning project focused on developing a supervised classification model for handwritten digit recognition using the EMNIST (Extended MNIST) dataset.',
+    role: 'Collaborated with team members on machine learning model development.',
     highlights: [
-      'Worked with the EMNIST handwritten digit dataset for supervised classification.',
-      'Applied Python-based machine learning preprocessing and training workflows.',
-      'Collaborated with teammates across experimentation and review.',
+      'Developed a classification model for handwritten digit recognition using the EMNIST dataset.',
+      'Collaborated with team members on machine learning model development.',
     ],
     technologies: ['Python', 'Machine Learning', 'EMNIST Dataset', 'Classification'],
     links: [],

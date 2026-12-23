@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { BrainCircuit, Code2, Database, Layers, Users, Wrench } from 'lucide-react';
+import { BrainCircuit, Code2, Cpu, Database, Eye, Layers, Users, Wrench } from 'lucide-react';
 import { fadeUpVariants, REVEAL_VIEWPORT, staggerContainer } from '../../animations/variants';
 import { skillCategories } from '../../data/skills';
 import type { SkillCategoryId } from '../../types/portfolio';
@@ -8,8 +8,10 @@ import { SectionHeader } from '../common/SectionHeader';
 
 const CATEGORY_ICONS: Record<SkillCategoryId, typeof Code2> = {
   programming: Code2,
-  'ai-cv': BrainCircuit,
+  ml: BrainCircuit,
+  cv: Eye,
   libraries: Layers,
+  deployment: Cpu,
   tools: Wrench,
   data: Database,
   professional: Users,
@@ -35,18 +37,16 @@ export function SkillsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={REVEAL_VIEWPORT}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
         >
           {skillCategories.map((category) => {
             const Icon = CATEGORY_ICONS[category.id];
-            const isWide = category.id === 'ai-cv' || category.id === 'professional';
             return (
               <motion.article
                 key={category.id}
                 variants={fadeUpVariants}
                 className={cn(
                   'card-surface card-surface-interactive flex flex-col justify-between rounded-2xl p-6',
-                  isWide && 'md:col-span-2 lg:col-span-1',
                 )}
               >
                 <div>

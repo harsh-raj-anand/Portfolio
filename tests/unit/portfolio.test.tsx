@@ -41,7 +41,9 @@ describe('Portfolio UI interactions', () => {
       screen.getByRole('heading', { level: 1, name: /Harsh Raj Anand/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeInTheDocument();
-    expect(screen.getByText(/Free Fire In-Game Object Detection/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Real-Time Object Detection System/i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Showing 6 of 6/i)).toBeInTheDocument();
   });
 
@@ -50,15 +52,22 @@ describe('Portfolio UI interactions', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Machine Learning' }));
-    expect(screen.getByText(/Hand-Written Digit Recognition System/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Handwritten Digit Recognition System/i }),
+    ).toBeInTheDocument();
     await waitFor(() => {
       expect(
-        screen.queryByText(/Free Fire In-Game Object Detection/i),
+        screen.queryByRole('heading', {
+          level: 3,
+          name: /Real-Time Object Detection System/i,
+        }),
       ).not.toBeInTheDocument();
     });
 
     await user.click(screen.getByRole('button', { name: 'All' }));
-    expect(screen.getByText(/Free Fire In-Game Object Detection/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Real-Time Object Detection System/i }),
+    ).toBeInTheDocument();
   });
 
   it('filters and searches certificates accurately', async () => {

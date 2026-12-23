@@ -8,7 +8,7 @@ export const educationData: EducationItem[] = [
     institution: 'B. P. Mandal College of Engineering',
     board: 'Bihar Engineering University, Patna',
     location: 'Madhepura, Bihar',
-    period: '10/2023 – Present',
+    period: '10/2023 – 2027 (Expected)',
     status: 'Current',
     grade: 'CGPA: 7.57 / 10 (up to 6th semester)',
     notes:

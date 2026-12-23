@@ -2,6 +2,14 @@
 
 All notable changes to this portfolio website are documented here.
 
+## [1.4.0] — 2026-12-23
+
+### Updated
+- Replaced hosted resume PDF with the latest `Harsh_Raj_Anand_Resume.pdf` (23 Dec 2026).
+- Synced Technical Skills with 8 balanced categories including OpenCV, YOLOv8, PyTorch, ONNX, ONNX Runtime, TensorRT, CUDA, Label Studio, Jupyter Notebook, and Data Augmentation.
+- Updated primary project to **Real-Time Object Detection System** (~700 annotated images, ONNX Runtime & TensorRT GPU-accelerated inference) and normalized **Handwritten Digit Recognition System**.
+- Added **Expected Graduation: 2027** to B.Tech Education and updated location to `Banka, Bihar, India`.
+
 ## [1.3.0] — 2026-12-22
 
 ### Changed
